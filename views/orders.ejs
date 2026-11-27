@@ -1,0 +1,36 @@
+<h1>Поступившие заказы:</h1>
+<a href='/admin'>Назад в админку</a>
+<hr>
+
+<% orders.forEach(function(order) { %>
+    <h2>Заказ номер: <%= order.order_id %></h2>
+    <p><b>Заказчик</b>: <%= order.customer %></p>
+    <p><b>Email</b>: <%= order.email %></p>
+    <p><b>Телефон</b>: <%= order.phone %></p>
+    <p><b>Адрес доставки</b>: <%= order.address %></p>
+    <p><b>Дата размещения заказа</b>: <%= new Date(order.created * 1000).toLocaleString('ru-RU') %></p>
+
+    <h3>Купленные товары:</h3>
+    <table>
+    <tr>
+        <th>N п/п</th>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Год издания</th>
+        <th>Цена, руб.</th>
+        <th>Количество</th>
+    </tr>
+    <% order.items.forEach(function(item, index) { %>
+        <tr>
+            <td><%= index + 1 %></td>
+            <td><%= item.title %></td>
+            <td><%= item.author %></td>
+            <td><%= item.pubyear %></td>
+            <td><%= item.price %></td>
+            <td><%= item.quantity %></td>
+        </tr>
+    <% }); %>
+    </table>
+    <p>Всего товаров в заказе на сумму: <%= order.total %> руб.</p>
+    <hr>
+<% }); %>

@@ -1,0 +1,28 @@
+<h1>Добавить пользователя</h1>
+
+<% if (typeof error !== 'undefined' && error) { %>
+    <p style="color: red;"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/admin/save_user">
+    <p>
+        <label>Логин:<br>
+            <input type="text" name="login" required minlength="3">
+        </label>
+    </p>
+    <p>
+        <label>Email:<br>
+            <input type="email" name="email" required>
+        </label>
+    </p>
+    <p>
+        <label>Пароль:<br>
+            <input type="password" name="password" required minlength="6">
+        </label>
+    </p>
+    <p>
+        <button type="submit">Создать</button>
+    </p>
+</form>
+
+<p><a href="/admin">← Назад в админку</a></p>
